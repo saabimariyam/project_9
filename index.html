@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <img src="images/mainLogo.png" alt="Logo" class="logo">
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+         <li><a href="#gallery">Gallery</a></li>
+       <li><a href="#feedback">Feedback</a></li>
+        <li><a href="#contact"><button class="navBtn">Contact</button></a></li>
+    </ul>
+    <div class="menu-toggle">☰</div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+        <h1>Empower Your Future with <span>Skills</span></h1>
+        <p>Your skills are more valuable than your grades. Learn, create, 
+            and innovate at SDC GVHSS Mulleria.</p>
+    </div>
+</section>
+<!-- About -->
+<section id="about">
+  <div class="text">
+    <h1>About Our Web Development Course</h1>
+    <p>The Full Stack Web Development course at Skill Development Centre, GVHSS Mulleria, under Samagra Shiksha Kerala (STARS Project), equips students with real-world coding skills.
+Starting in June, the program covers HTML, CSS, JavaScript, and PHP, introducing modern web design and responsive layouts through hands-on projects.
+
+Our mission is to build confident, creative, and job-ready developers through practical learning, teamwork, and continuous guidance.
+From front-end design to back-end logic, this course turns ideas into meaningful digital experiences and inspires students to innovate with confidence.</p>
+  </div>
+</section>
+
+<!-- Feedback -->
+<div class="carousel" aria-label="Student feedback" id="feedback">
+  <h2>Student Feedback</h2>
+  <div class="slides fade-carousel" id="slides">
+    <div class="slide active">
+      <div class="quote">
+        <p>“Rahul Sir explains complex topics simply. I built my first website in 3 weeks and gained confidence for internships.”</p>
+        <div class="who">— Mariyam Sabira</div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="quote">
+        <p>“Hands-on labs and instant feedback sped up my learning. I loved the weekly project demos.”</p>
+        <div class="who">— Sreehari B.S.</div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="quote">
+        <p>“Clear demos, supportive environment and Rahul's interview tips helped me land a junior role.”</p>
+        <div class="who">— Mariyam Shifana</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="dots" id="dots">
+    <div class="dot active" data-dot="0"></div>
+    <div class="dot" data-dot="1"></div>
+    <div class="dot" data-dot="2"></div>
+  </div>
+</div>
+
+<!-- Mentor -->
+<div class="mentor">
+  <img src="images/rahulsir.jpg" alt="Rahul Sir">
+  <h2>Meet Our Mentor – Rahul Sir</h2>
+  <p>Rahul Sir is a self-learner and a passionate developer who grew through dedication and hard work.
+    He teaches us in a very friendly and motivating way, making difficult topics feel simple and enjoyable.
+    His guidance helps us build confidence, think creatively, and grow into real-world developers.</p>
+</div>
+
+<!-- Gallery -->
+<section id="gallery" class="gallery"> 
+  <div class="photo"><img src="images\pic2.jpeg"></div>
+  <div class="photo"><img src="images\pic1.jpg"></div>
+  <div class="photo"><img src="images\pic3.jpeg"></div>
+  <div class="photo"><img src="images\pic4.jpg"></div>
+  <div class="photo"><img src="images\pic5.jpeg"></div>
+  <div class="photo"><img src="images\pic6.jpeg"></div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact reveal">
+    <div class="contact-info">
+        <h2>Contact Us</h2>
+        <p><strong>Skill Development Center (SDC)</strong></p>
+        <p>GVHSS Mulleria, Kasaragod, Kerala</p>
+        <p>Email: <a href="mailto:sdcgvhssmulleria@gmail.com">sdcgvhssmulleria@gmail.com</a></p>
+        <p>Phone: <a href="tel:+919876543210">+91 98765 43210</a></p>
+    </div>
+
+    <form class="contact-form">
+        <h2>Send a Message</h2>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit">Send</button>
+    </form>
+</section>
+
+<footer>
+    © 2025 Skill Development Center, GVHSS Mulleria 
+</footer>
+
+<script>
+// ---- Manual slide (dots click only) ----
+(function(){
+  const slides = document.querySelectorAll('.fade-carousel .slide');
+  const dots = document.querySelectorAll('.dot');
+  function show(i){
+    slides.forEach((s,j)=> s.classList.toggle('active', j===i));
+    dots.forEach((d,j)=> d.classList.toggle('active', j===i));
+  }
+  dots.forEach((dot, i)=> dot.addEventListener('click', ()=> show(i)));
+})();
+
+// Navbar menu toggle
+const menuToggle = document.querySelector('.menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+// Auto close on link click (bug fixed)
+document.querySelectorAll('.nav-links a').forEach(item => {
+  item.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+  });
+});
+</script>
+
+</body>
+</html>
